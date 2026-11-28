@@ -5,8 +5,8 @@ Standardised local Julia package layout for data processing, modelling, and visu
 ## Directory Structure
 
 ```text
-├── .vscode/        # Workspace settings (auto-activates local Julia environment)
-├── data/           # Datasets (git-ignored except .gitkeep)
+├── .vscode/        # Workspace settings (auto-activates local Julia environment, if you have the Julia extension installed)
+├── data/           # Datasets (add what you need, considering some can be added to .gitignore)
 ├── docs/           # Notes, architecture docs, and references
 ├── scripts/        # Entry-point analysis, simulation, and viewer scripts
 ├── src/
@@ -17,6 +17,13 @@ Standardised local Julia package layout for data processing, modelling, and visu
 ├── Manifest.toml
 └── Project.toml
 ```
+
+Example files in `src/` and `scripts/` demonstrate the package layout and path resolution conventions, each with an instructional docstring at the top:
+
+- `src/<PkgName>.jl` — How to aggregate and re-export internal submodules from the main package entry point.
+- `src/config/Paths.jl` — How to define and export `const` directory and file paths anchored dynamically to `data/`.
+- `src/config/ExampleConfig.jl` — How to structure self-contained configuration modules using `const` parameters, concrete `struct`s, and `using ..Paths`.
+- `scripts/example_script.jl` — How to structure an entry-point script by importing package submodules and wrapping execution inside `main()`.
 
 ## Setting Up a New Repository from This Template
 
